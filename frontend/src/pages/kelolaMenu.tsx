@@ -132,7 +132,7 @@ export default function KelolaMenu({ onBack, onTambahMenu }: KelolaMenuProps) {
   };
 
   const eksekusiHapus = () => {
-    setDaftarMenu((prev) => prev.filter((item) => item.id !== modalHapus.id));
+    setDaftarMenu((menu) => menu.filter((item) => item.id !== modalHapus.id));
     setModalHapus({ tampil: false, id: '', nama: '' });
   };
 
@@ -343,9 +343,9 @@ export default function KelolaMenu({ onBack, onTambahMenu }: KelolaMenuProps) {
                 placeholderTextColor="#94A3B8"
                 value={modalEdit.nama}
                 onChangeText={(teks) => {
-                  setModalEdit((prev) => ({ ...prev, nama: teks }));
+                  setModalEdit((edit) => ({ ...edit, nama: teks }));
                   if (errorsEdit.nama) {
-                    setErrorsEdit((prev) => ({ ...prev, nama: undefined }));
+                    setErrorsEdit((err) => ({ ...err, nama: undefined }));
                   }
                 }}
               />
@@ -372,9 +372,9 @@ export default function KelolaMenu({ onBack, onTambahMenu }: KelolaMenuProps) {
                 placeholderTextColor="#94A3B8"
                 value={modalEdit.kategori}
                 onChangeText={(teks) => {
-                  setModalEdit((prev) => ({ ...prev, kategori: teks }));
+                  setModalEdit((edit) => ({ ...edit, kategori: teks }));
                   if (errorsEdit.kategori) {
-                    setErrorsEdit((prev) => ({ ...prev, kategori: undefined }));
+                    setErrorsEdit((err) => ({ ...err, kategori: undefined }));
                   }
                 }}
               />
@@ -402,12 +402,12 @@ export default function KelolaMenu({ onBack, onTambahMenu }: KelolaMenuProps) {
                 keyboardType="numeric"
                 value={modalEdit.harga}
                 onChangeText={(teks) => {
-                  setModalEdit((prev) => ({
-                    ...prev,
+                  setModalEdit((edit) => ({
+                    ...edit,
                     harga: teks.replace(/\D/g, ''),
                   }));
                   if (errorsEdit.harga) {
-                    setErrorsEdit((prev) => ({ ...prev, harga: undefined }));
+                    setErrorsEdit((err) => ({ ...err, harga: undefined }));
                   }
                 }}
               />
@@ -426,7 +426,7 @@ export default function KelolaMenu({ onBack, onTambahMenu }: KelolaMenuProps) {
                 textAlignVertical="top"
                 value={modalEdit.deskripsi}
                 onChangeText={(teks) =>
-                  setModalEdit((prev) => ({ ...prev, deskripsi: teks }))
+                  setModalEdit((edit) => ({ ...edit, deskripsi: teks }))
                 }
               />
             </View>

@@ -54,7 +54,7 @@ export default function Main() {
         router.push('/stock');
         break;
       case 'report':
-        bukaNotif('Kelola Laporan', 'Fitur ini masih dalam tahap pengembangan.');
+        router.push('/laporan');
         break;
       default:
         break;
@@ -94,7 +94,7 @@ export default function Main() {
             <>
               <View style={styles.tabletRow}>
                 <View style={styles.tabletLeftCol}>
-                  <RevenueCard />
+                  <RevenueCard onDetailPress={() => router.push('/laporan')} />
                   <QuickActions onActionPress={aksi} />
                 </View>
                 <View style={styles.tabletRightCol}>
@@ -105,7 +105,7 @@ export default function Main() {
             </>
           ) : (
             <>
-              <RevenueCard />
+              <RevenueCard onDetailPress={() => router.push('/laporan')} />
               <QuickActions onActionPress={aksi} />
               <RingkasanPenjualan />
               <RecentOrders />

@@ -4,6 +4,7 @@ import RiwayatPesanan from './riwayat';
 import KelolaMenu from './kelolaMenu';
 import TambahItem from './tambahItem';
 import KelolaStok from './kelolaStok';
+import Laporan from './laporan';
 
 export type HalamanRute =
   | 'pos'
@@ -13,7 +14,9 @@ export type HalamanRute =
   | 'tambah-item'
   | 'tambahItem'
   | 'stock'
-  | 'kelolaStok';
+  | 'kelolaStok'
+  | 'report'
+  | 'laporan';
 
 export const DAFTAR_HALAMAN: Record<HalamanRute, React.ComponentType<any>> = {
   pos: KelolaPemesanan,
@@ -24,4 +27,6 @@ export const DAFTAR_HALAMAN: Record<HalamanRute, React.ComponentType<any>> = {
   tambahItem: TambahItem,
   stock: KelolaStok,
   kelolaStok: KelolaStok,
+  report: Laporan,
+  laporan: Laporan,
 };

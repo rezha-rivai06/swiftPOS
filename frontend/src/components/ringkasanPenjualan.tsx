@@ -47,7 +47,7 @@ export default function RingkasanPenjualan({
   const strokeOffset = CIRCUMFERENCE * (1 - persentase / 100);
 
   const toggleRincian = () => {
-    setBukaRincian((prev) => !prev);
+    setBukaRincian((buka) => !buka);
   };
 
   return (

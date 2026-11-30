@@ -211,8 +211,8 @@ export default function KelolaStok({ onBack }: KelolaStokProps) {
       return;
     }
 
-    setDaftarStok((prev) =>
-      prev.map((item) =>
+    setDaftarStok((stok) =>
+      stok.map((item) =>
         item.id === modalRestok.item?.id
           ? { ...item, jumlah: Math.max(0, item.jumlah + angka) }
           : item
@@ -266,12 +266,12 @@ export default function KelolaStok({ onBack }: KelolaStokProps) {
       stokMaksimum: Number(modalTambah.stokMaksimum),
     };
 
-    setDaftarStok((prev) => [itemBaru, ...prev]);
+    setDaftarStok((stok) => [itemBaru, ...stok]);
     tutupModalTambah();
   };
 
   const eksekusiHapus = () => {
-    setDaftarStok((prev) => prev.filter((item) => item.id !== modalHapus.id));
+    setDaftarStok((stok) => stok.filter((item) => item.id !== modalHapus.id));
     batalHapus();
   };
 
@@ -290,7 +290,7 @@ export default function KelolaStok({ onBack }: KelolaStokProps) {
           <View style={styles.modalCardHapus}>
             <Text style={styles.modalJudul}>Hapus Stok Bahan?</Text>
             <Text style={styles.modalPesan}>
-              Bahan <Text style={styles.modalPesanNama}>{modalHapus.nama}</Text> akan dihapus permanen dari daftar.
+              Bahan <Text style={styles.modalPesanNama}>{modalHapus.nama}</Text> akan dihapus secara permanen dari daftar.
             </Text>
             <View style={styles.modalTombolBaris}>
               <TouchableOpacity
@@ -334,11 +334,11 @@ export default function KelolaStok({ onBack }: KelolaStokProps) {
               <Text style={styles.formLabel}>Jumlah Penambahan ({modalRestok.item?.satuan})</Text>
               <TextInput
                 style={styles.textInputModal}
-                placeholder="Contoh: 10 untuk tambah, -2 untuk kurangi"
+                placeholder="10 untuk tambah, -2 untuk kurangi"
                 placeholderTextColor="#94A3B8"
                 keyboardType="numeric"
                 value={modalRestok.jumlahTambah}
-                onChangeText={(val) => setModalRestok((prev) => ({ ...prev, jumlahTambah: val }))}
+                onChangeText={(val) => setModalRestok((restok) => ({ ...restok, jumlahTambah: val }))}
               />
             </View>
 
@@ -380,7 +380,7 @@ export default function KelolaStok({ onBack }: KelolaStokProps) {
             <View style={styles.formGroup}>
               <View style={styles.labelRow}>
                 <Text style={styles.formLabel}>
-                  Nama Bahan / Barang <Text style={styles.wajib}>*</Text>
+                  Nama Item <Text style={styles.wajib}>*</Text>
                 </Text>
                 {errorsTambah.nama ? (
                   <Animated.View style={{ transform: [{ translateX: shakeAnimTambah }] }}>
@@ -392,12 +392,12 @@ export default function KelolaStok({ onBack }: KelolaStokProps) {
               </View>
               <TextInput
                 style={[styles.textInputModal, errorsTambah.nama ? styles.inputError : null]}
-                placeholder="Contoh: Susu UHT, Biji Kopi, Kain Katun"
+                placeholder="Isi nama item disini"
                 placeholderTextColor="#94A3B8"
                 value={modalTambah.nama}
                 onChangeText={(teks) => {
-                  setModalTambah((prev) => ({ ...prev, nama: teks }));
-                  if (errorsTambah.nama) setErrorsTambah((prev) => ({ ...prev, nama: undefined }));
+                  setModalTambah((tambah) => ({ ...tambah, nama: teks }));
+                  if (errorsTambah.nama) setErrorsTambah((err) => ({ ...err, nama: undefined }));
                 }}
               />
             </View>
@@ -423,8 +423,8 @@ export default function KelolaStok({ onBack }: KelolaStokProps) {
                   keyboardType="numeric"
                   value={modalTambah.jumlah}
                   onChangeText={(val) => {
-                    setModalTambah((prev) => ({ ...prev, jumlah: val.replace(/\D/g, '') }));
-                    if (errorsTambah.jumlah) setErrorsTambah((prev) => ({ ...prev, jumlah: undefined }));
+                    setModalTambah((tambah) => ({ ...tambah, jumlah: val.replace(/\D/g, '') }));
+                    if (errorsTambah.jumlah) setErrorsTambah((err) => ({ ...err, jumlah: undefined }));
                   }}
                 />
               </View>
@@ -448,8 +448,8 @@ export default function KelolaStok({ onBack }: KelolaStokProps) {
                   placeholderTextColor="#94A3B8"
                   value={modalTambah.satuan}
                   onChangeText={(val) => {
-                    setModalTambah((prev) => ({ ...prev, satuan: val }));
-                    if (errorsTambah.satuan) setErrorsTambah((prev) => ({ ...prev, satuan: undefined }));
+                    setModalTambah((tambah) => ({ ...tambah, satuan: val }));
+                    if (errorsTambah.satuan) setErrorsTambah((err) => ({ ...err, satuan: undefined }));
                   }}
                 />
               </View>
@@ -471,13 +471,13 @@ export default function KelolaStok({ onBack }: KelolaStokProps) {
                 </View>
                 <TextInput
                   style={[styles.textInputModal, errorsTambah.stokMinimum ? styles.inputError : null]}
-                  placeholder="Contoh: 3"
+                  placeholder="0"
                   placeholderTextColor="#94A3B8"
                   keyboardType="numeric"
                   value={modalTambah.stokMinimum}
                   onChangeText={(val) => {
-                    setModalTambah((prev) => ({ ...prev, stokMinimum: val.replace(/\D/g, '') }));
-                    if (errorsTambah.stokMinimum) setErrorsTambah((prev) => ({ ...prev, stokMinimum: undefined }));
+                    setModalTambah((tambah) => ({ ...tambah, stokMinimum: val.replace(/\D/g, '') }));
+                    if (errorsTambah.stokMinimum) setErrorsTambah((err) => ({ ...err, stokMinimum: undefined }));
                   }}
                 />
               </View>
@@ -497,13 +497,13 @@ export default function KelolaStok({ onBack }: KelolaStokProps) {
                 </View>
                 <TextInput
                   style={[styles.textInputModal, errorsTambah.stokMaksimum ? styles.inputError : null]}
-                  placeholder="Contoh: 10"
+                  placeholder="0"
                   placeholderTextColor="#94A3B8"
                   keyboardType="numeric"
                   value={modalTambah.stokMaksimum}
                   onChangeText={(val) => {
-                    setModalTambah((prev) => ({ ...prev, stokMaksimum: val.replace(/\D/g, '') }));
-                    if (errorsTambah.stokMaksimum) setErrorsTambah((prev) => ({ ...prev, stokMaksimum: undefined }));
+                    setModalTambah((tambah) => ({ ...tambah, stokMaksimum: val.replace(/\D/g, '') }));
+                    if (errorsTambah.stokMaksimum) setErrorsTambah((err) => ({ ...err, stokMaksimum: undefined }));
                   }}
                 />
               </View>
@@ -582,7 +582,7 @@ export default function KelolaStok({ onBack }: KelolaStokProps) {
           <View style={styles.searchBox}>
             <TextInput
               style={styles.searchInput}
-              placeholder="Cari nama bahan atau barang..."
+              placeholder="cari Item"
               placeholderTextColor="#94A3B8"
               value={kataKunciCari}
               onChangeText={setKataKunciCari}
@@ -649,7 +649,6 @@ export default function KelolaStok({ onBack }: KelolaStokProps) {
 
                 <View style={styles.cardFooterRow}>
                   <View style={[styles.statusBadgePill, { backgroundColor: statusInfo.warna + '15' }]}>
-                    <View style={[styles.statusDot, { backgroundColor: statusInfo.warna }]} />
                     <Text style={[styles.statusBadgeTeks, { color: statusInfo.warna }]}>
                       {statusInfo.label} ({persentase}%)
                     </Text>
@@ -893,11 +892,6 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     borderRadius: 8,
   },
-  statusDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-  },
   statusBadgeTeks: {
     fontSize: 11,
     fontWeight: '700',
@@ -1066,6 +1060,7 @@ const styles = StyleSheet.create({
   modalBtnBatal: {
     flex: 1,
     paddingVertical: 11,
+    width: 100,
     borderRadius: 10,
     backgroundColor: '#F1F5F9',
     alignItems: 'center',
@@ -1094,6 +1089,7 @@ const styles = StyleSheet.create({
   modalBtnHapus: {
     flex: 1,
     paddingVertical: 11,
+    width: 100,
     borderRadius: 10,
     backgroundColor: '#EF4444',
     alignItems: 'center',

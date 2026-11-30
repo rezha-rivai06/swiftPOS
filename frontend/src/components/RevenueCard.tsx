@@ -1,19 +1,21 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 
-interface RevenueCardProps {
+interface RevenueCardTipeData {
   amount?: string;
   transactionsCount?: number;
   cashAmount?: string;
   qrisAmount?: string;
+  onDetailPress?: () => void;
 }
 
 export default function RevenueCard({
-  amount = 'Rp 1.450.000',
+  amount = 'Rp 10.000.000.000',
   transactionsCount = 32,
   cashAmount = 'Rp 480.000',
   qrisAmount = 'Rp 970.000',
-}: RevenueCardProps) {
+  onDetailPress,
+}: RevenueCardTipeData) {
   const [showNominal, setShowNominal] = useState(true);
 
   return (
@@ -23,10 +25,20 @@ export default function RevenueCard({
           <Text style={styles.labelText}>PENDAPATAN HARI INI</Text>
         </View>
 
+        <TouchableOpacity
+          role="button"
+          aria-label="lihat lebih detail"
+          onPress={onDetailPress}
+          style={styles.eyeBtn}
+          activeOpacity={0.7}
+        >
+          <Text style={styles.eyeBtnText}>Lihat lebih detail</Text>
+        </TouchableOpacity>
+
         <TouchableOpacity 
           role="button" 
           aria-label={showNominal ? 'Sembunyikan nominal pendapatan' : 'Tampilkan nominal pendapatan'}
-          onPress={() => setShowNominal(!showNominal)}
+          onPress={() => setShowNominal((tampil) => !tampil)}
           style={styles.eyeBtn}
           activeOpacity={0.7}
         >

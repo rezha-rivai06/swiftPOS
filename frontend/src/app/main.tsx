@@ -47,8 +47,8 @@ export default function Main() {
       case 'riwayat':
         router.push('/riwayat');
         break;
-      case 'kelolaMenu':
-        router.push('/kelolaMenu');
+      case 'kelolaItem':
+        router.push('/kelolaItem');
         break;
       case 'stock':
         router.push('/stock');

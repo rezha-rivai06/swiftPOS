@@ -810,7 +810,7 @@ function formatRupiah(angka: number): string {
   return negatif ? `-Rp ${terformat}` : `Rp ${terformat}`;
 }
 
-function KartuNetSales({ data, lebarKartu }: { data: DataNetSales; lebarKartu?: number }) {
+function PenjualanBersih({ data, lebarKartu }: { data: DataNetSales; lebarKartu?: number }) {
   return (
     <View style={[styles.auditCard, lebarKartu ? { width: lebarKartu } : styles.auditCardFlex]}>
       <View style={styles.auditCardHeader}>
@@ -842,7 +842,7 @@ function KartuNetSales({ data, lebarKartu }: { data: DataNetSales; lebarKartu?: 
   );
 }
 
-function KartuLabaKotor({ data, lebarKartu }: { data: DataLabaKotor; lebarKartu?: number }) {
+function PendapatanKotor({ data, lebarKartu }: { data: DataLabaKotor; lebarKartu?: number }) {
   return (
     <View style={[styles.auditCard, lebarKartu ? { width: lebarKartu } : styles.auditCardFlex]}>
       <View style={styles.auditCardHeader}>
@@ -1183,71 +1183,6 @@ function PanelSettlementDanAudit({
           ))}
         </View>
       </View>
-
-      <View style={styles.sectionCard}>
-        <View style={styles.sectionHeaderRow}>
-          <View style={styles.sectionTitleBlock}>
-            <Text style={styles.sectionTitle}>Log Aktivitas Sensitif</Text>
-            <Text style={styles.sectionSubtitle}>
-              Audit transaksi Void, Refund, dan Diskon Manual kasir
-            </Text>
-          </View>
-          <View style={styles.auditCountBadge}>
-            <Text style={styles.auditCountTeks}>{logSensitif.length} Log</Text>
-          </View>
-        </View>
-
-        <View style={styles.auditLogList}>
-          {logSensitif.length === 0 ? (
-            <View style={styles.emptyStateBox}>
-              <Text style={styles.emptyStateTeks}>Tidak ada aktivitas void atau diskon manual.</Text>
-            </View>
-          ) : (
-            logSensitif.map((log, idx) => (
-              <View
-                key={log.id}
-                style={[
-                  styles.auditLogRow,
-                  idx === logSensitif.length - 1 && { borderBottomWidth: 0, paddingBottom: 0 },
-                ]}
-              >
-                <View style={styles.auditLogTop}>
-                  <View style={styles.auditLogBadges}>
-                    <View
-                      style={[
-                        styles.logTypePill,
-                        log.tipe === 'Void'
-                          ? styles.logPillVoid
-                          : log.tipe === 'Refund'
-                          ? styles.logPillRefund
-                          : styles.logPillDiskon,
-                      ]}
-                    >
-                      <Text
-                        style={[
-                          styles.logTypeTeks,
-                          log.tipe === 'Void'
-                            ? { color: '#DC2626' }
-                            : log.tipe === 'Refund'
-                            ? { color: '#D97706' }
-                            : { color: '#7C3AED' },
-                        ]}
-                      >
-                        {log.tipe}
-                      </Text>
-                    </View>
-                    <Text style={styles.logTimeText}>{log.waktu} • {log.kasir}</Text>
-                  </View>
-
-                  <Text style={styles.logNominalText}>-{formatRupiah(log.nominal)}</Text>
-                </View>
-
-                <Text style={styles.logAlasanText}>{log.alasan}</Text>
-              </View>
-            ))
-          )}
-        </View>
-      </View>
     </View>
   );
 }
@@ -1357,8 +1292,7 @@ export default function Laporan({ onBack }: LaporanProps) {
                 <PrinterIcon size={18} color="#047857" />
               </View>
               <View style={styles.exportOptionInfo}>
-                <Text style={styles.exportOptionTitle}>Cetak Rekap Shift (Thermal)</Text>
-                <Text style={styles.exportOptionDesc}>Struk tutup laci kasir 58mm / 80mm</Text>
+                <Text style={styles.exportOptionTitle}>Cetak Rekap Shift (Printer)</Text>
               </View>
             </TouchableOpacity>
 
@@ -1374,7 +1308,6 @@ export default function Laporan({ onBack }: LaporanProps) {
               </View>
               <View style={styles.exportOptionInfo}>
                 <Text style={styles.exportOptionTitle}>Unduh Excel (.xlsx)</Text>
-                <Text style={styles.exportOptionDesc}>Data mentah laba rugi & mutasi untuk pembukuan</Text>
               </View>
             </TouchableOpacity>
 
@@ -1390,7 +1323,6 @@ export default function Laporan({ onBack }: LaporanProps) {
               </View>
               <View style={styles.exportOptionInfo}>
                 <Text style={styles.exportOptionTitle}>Unduh PDF (.pdf)</Text>
-                <Text style={styles.exportOptionDesc}>Dokumen ringkasan audit siap cetak & arsip</Text>
               </View>
             </TouchableOpacity>
 
@@ -1597,8 +1529,8 @@ export default function Laporan({ onBack }: LaporanProps) {
           <View style={styles.responsiveWrapper}>
             {isWideScreen ? (
               <View style={styles.gridThreeCols}>
-                <KartuNetSales data={dataLaporan.netSales} />
-                <KartuLabaKotor data={dataLaporan.labaKotor} />
+                <PenjualanBersih data={dataLaporan.netSales} />
+                <PendapatanKotor data={dataLaporan.labaKotor} />
                 <KartuRekonsiliasiKas data={dataLaporan.rekonsiliasiKas} />
               </View>
             ) : (
@@ -1609,8 +1541,8 @@ export default function Laporan({ onBack }: LaporanProps) {
                 decelerationRate="fast"
                 snapToInterval={lebarKartuMobile + 12}
               >
-                <KartuNetSales data={dataLaporan.netSales} lebarKartu={lebarKartuMobile} />
-                <KartuLabaKotor data={dataLaporan.labaKotor} lebarKartu={lebarKartuMobile} />
+                <PenjualanBersih data={dataLaporan.netSales} lebarKartu={lebarKartuMobile} />
+                <PendapatanKotor data={dataLaporan.labaKotor} lebarKartu={lebarKartuMobile} />
                 <KartuRekonsiliasiKas data={dataLaporan.rekonsiliasiKas} lebarKartu={lebarKartuMobile} />
               </ScrollView>
             )}
@@ -2306,11 +2238,6 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '700',
     color: '#0F172A',
-  },
-  exportOptionDesc: {
-    fontSize: 11,
-    color: '#64748B',
-    marginTop: 1,
   },
   modalBtnTutup: {
     marginTop: 6,
